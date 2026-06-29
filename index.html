@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>نبراس — أدواتك الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #0F1729;
+    --night-2: #16233A;
+    --panel: #1B2D3E;
+    --gold: #E8A33D;
+    --gold-soft: #F0C172;
+    --sand: #F4ECDC;
+    --rust: #C75D3D;
+    --muted: #8FA0B8;
+    --line: rgba(244,236,220,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--night);color:var(--sand);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+  body{overflow-x:hidden;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Markazi Text',serif;}
+
+  /* ---------- Layout shell ---------- */
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 56px;
+    overflow:hidden;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(232,163,61,0.16), transparent 70%),
+      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+    text-align:center;
+  }
+  .lamp-glow{
+    position:absolute;
+    top:-120px; left:50%; transform:translateX(-50%);
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(232,163,61,0.35) 0%, rgba(232,163,61,0.08) 45%, transparent 70%);
+    filter:blur(8px);
+    animation: pulse 4.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.7; transform:translateX(-50%) scale(1);}
+    50%{opacity:1; transform:translateX(-50%) scale(1.08);}
+  }
+  .eyebrow{
+    position:relative; z-index:1;
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; letter-spacing:0.04em; color:var(--gold-soft);
+    background:rgba(232,163,61,0.08); border:1px solid rgba(232,163,61,0.25);
+    padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .brand{
+    position:relative; z-index:1;
+    font-family:'Markazi Text',serif;
+    font-weight:700;
+    font-size:clamp(48px,14vw,72px);
+    line-height:1;
+    margin:0 0 10px;
+    background:linear-gradient(180deg, var(--sand) 30%, var(--gold-soft) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tagline{
+    position:relative; z-index:1;
+    font-size:17px; color:var(--muted); margin:0 auto 30px; max-width:380px; line-height:1.7;
+  }
+  .cta-row{position:relative; z-index:1; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 26px; border-radius:12px; font-size:15px; font-weight:600;
+    border:1px solid transparent; cursor:pointer; transition:transform .15s ease, filter .15s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-gold{background:linear-gradient(180deg, var(--gold-soft), var(--gold)); color:#1A1305; box-shadow:0 8px 24px -8px rgba(232,163,61,0.55);}
+  .btn-gold:hover{filter:brightness(1.06);}
+  .btn-ghost{background:transparent; color:var(--sand); border-color:var(--line);}
+  .btn-ghost:hover{border-color:rgba(244,236,220,0.3);}
+
+  /* ---------- Section heading ---------- */
+  .section{padding:54px 0;}
+  .section-head{margin-bottom:24px;}
+  .section-label{font-size:13px; color:var(--gold-soft); letter-spacing:0.05em; margin:0 0 6px;}
+  .section-title{font-family:'Markazi Text',serif; font-size:30px; font-weight:700; margin:0; color:var(--sand);}
+  .section-sub{color:var(--muted); font-size:14.5px; margin-top:8px; line-height:1.7;}
+
+  /* ---------- Tool cards ---------- */
+  .tools-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .tool-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:18px 16px; cursor:pointer; text-align:right; position:relative;
+    transition:border-color .2s ease, transform .15s ease;
+  }
+  .tool-card:hover{border-color:rgba(232,163,61,0.4);}
+  .tool-card:active{transform:scale(0.98);}
+  .tool-card.active{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset;}
+  .lamp-icon{
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:rgba(232,163,61,0.10); font-size:19px; margin-bottom:12px;
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .lamp-icon.lit{
+    background:rgba(232,163,61,0.85);
+    box-shadow:0 0 18px 4px rgba(232,163,61,0.55);
+    animation: flicker 1.1s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{box-shadow:0 0 14px 3px rgba(232,163,61,0.45);}
+    50%{box-shadow:0 0 22px 6px rgba(232,163,61,0.7);}
+  }
+  .tool-name{font-size:15px; font-weight:600; color:var(--sand); margin:0 0 4px;}
+  .tool-desc{font-size:12.5px; color:var(--muted); margin:0; line-height:1.5;}
+  .pro-tag{
+    position:absolute; top:14px; left:14px;
+    font-size:10.5px; font-weight:700; color:#1A1305;
+    background:var(--gold-soft); padding:2px 8px; border-radius:999px; letter-spacing:0.02em;
+  }
+
+  /* ---------- Tool panel ---------- */
+  .tool-panel{
+    margin-top:18px; background:var(--night-2); border:1px solid var(--line); border-radius:18px;
+    padding:20px; display:none;
+  }
+  .tool-panel.open{display:block; animation:slideIn .25s ease;}
+  @keyframes slideIn{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);}}
+  .panel-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .panel-title h4{margin:0; font-size:16px; font-weight:600;}
+  .close-x{background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:4px;}
+  textarea, select, input[type=text]{
+    width:100%; background:var(--night); border:1px solid var(--line); border-radius:10px;
+    color:var(--sand); padding:12px 14px; font-family:inherit; font-size:14.5px; resize:vertical;
+    margin-bottom:10px; outline:none;
+  }
+  textarea:focus, select:focus, input:focus{border-color:var(--gold);}
+  textarea{min-height:96px;}
+  .row{display:flex; gap:10px;}
+  .row > *{flex:1;}
+  .file-drop{
+    border:1.5px dashed var(--line); border-radius:10px; padding:18px; text-align:center;
+    color:var(--muted); font-size:13.5px; cursor:pointer; margin-bottom:10px; transition:border-color .2s;
+  }
+  .file-drop:hover{border-color:var(--gold);}
+  .file-drop.has-image{border-color:var(--gold); color:var(--gold-soft);}
+  .result-box{
+    margin-top:14px; background:rgba(232,163,61,0.06); border:1px solid rgba(232,163,61,0.2);
+    border-radius:10px; padding:14px; font-size:14.5px; line-height:1.8; white-space:pre-wrap; display:none;
+  }
+  .result-box.show{display:block;}
+  .quota-hint{font-size:12px; color:var(--muted); margin-top:10px; text-align:center;}
+  .lock-msg{
+    text-align:center; padding:24px 10px; color:var(--muted); font-size:14px; line-height:1.8;
+  }
+  .lock-msg .btn{margin-top:14px;}
+
+  /* ---------- Pricing ---------- */
+  .pricing-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .price-card{
+    flex:1; min-width:140px; background:var(--panel); border:1px solid var(--line); border-radius:18px;
+    padding:22px 18px; position:relative;
+  }
+  .price-card.pro{border-color:var(--gold); background:linear-gradient(180deg, rgba(232,163,61,0.08), var(--panel));}
+  .plan-name{font-size:14px; color:var(--muted); margin:0 0 8px;}
+  .price-card.pro .plan-name{color:var(--gold-soft);}
+  .plan-price{font-family:'Markazi Text',serif; font-size:34px; font-weight:700; margin:0 0 4px;}
+  .plan-period{font-size:12px; color:var(--muted); margin:0 0 16px;}
+  .plan-list{list-style:none; margin:0 0 18px; padding:0; font-size:13.5px; color:var(--sand); line-height:2;}
+  .plan-list li{display:flex; align-items:flex-start; gap:8px;}
+  .check{color:var(--gold-soft); flex-shrink:0;}
+  .star-badge{position:absolute; top:-10px; left:18px; background:var(--gold); color:#1A1305; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:36px 0 50px; text-align:center; border-top:1px solid var(--line);}
+  footer .brand-mark{font-family:'Markazi Text',serif; font-size:22px; color:var(--gold-soft); margin-bottom:6px;}
+  footer p{color:var(--muted); font-size:12.5px; margin:4px 0;}
+
+  /* ---------- Loading dots ---------- */
+  .loading-dots{display:inline-flex; gap:4px; align-items:center;}
+  .loading-dots span{width:6px; height:6px; border-radius:50%; background:var(--gold); animation:bounce 1.2s infinite ease-in-out;}
+  .loading-dots span:nth-child(2){animation-delay:0.15s;}
+  .loading-dots span:nth-child(3){animation-delay:0.3s;}
+  @keyframes bounce{0%,80%,100%{opacity:0.3; transform:translateY(0);} 40%{opacity:1; transform:translateY(-4px);}}
+
+  /* Demo toggle */
+  .demo-toggle{
+    position:fixed; bottom:16px; left:16px; z-index:50;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; font-size:12px; color:var(--muted); cursor:pointer; display:flex; align-items:center; gap:8px;
+    box-shadow:0 6px 20px -6px rgba(0,0,0,0.4);
+  }
+  .demo-toggle .dot{width:8px; height:8px; border-radius:50%; background:#555; transition:background .2s;}
+  .demo-toggle.pro .dot{background:var(--gold);}
+  .demo-toggle.pro{color:var(--gold-soft); border-color:rgba(232,163,61,0.4);}
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="lamp-glow"></div>
+    <div class="wrap">
+      <div class="eyebrow">✨ مدعوم بالذكاء الاصطناعي</div>
+      <h1 class="brand">نبراس</h1>
+      <p class="tagline">أدوات ذكاء اصطناعي تساعدك تكتب، تلخّص، تترجم، وتحلّل الصور — في موقع واحد، بضغطة واحدة.</p>
+      <div class="cta-row">
+        <a href="#tools" class="btn btn-gold">جرّب الآن مجاناً</a>
+        <a href="#pricing" class="btn btn-ghost">شوف الأسعار</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">الأدوات</p>
+        <h2 class="section-title">شعلة لكل مهمة</h2>
+        <p class="section-sub">اختار أداة وجرّبها على طول. النسخة المجانية فيها 3 محاولات لكل أداة.</p>
+      </div>
+
+      <div class="tools-grid" id="toolsGrid">
+        <div class="tool-card" data-tool="write">
+          <div class="lamp-icon">✍️</div>
+          <p class="tool-name">مساعد الكتابة</p>
+          <p class="tool-desc">حسّن أي نص وصحّح أسلوبه</p>
+        </div>
+        <div class="tool-card" data-tool="summarize">
+          <div class="lamp-icon">📝</div>
+          <p class="tool-name">تلخيص النصوص</p>
+          <p class="tool-desc">حوّل نص طويل لملخص سريع</p>
+        </div>
+        <div class="tool-card" data-tool="translate">
+          <div class="lamp-icon">🌐</div>
+          <p class="tool-name">المترجم الذكي</p>
+          <p class="tool-desc">ترجمة دقيقة بين اللغات</p>
+        </div>
+        <div class="tool-card" data-tool="image">
+          <span class="pro-tag">PRO</span>
+          <div class="lamp-icon">🖼️</div>
+          <p class="tool-name">تحليل الصور</p>
+          <p class="tool-desc">اشرح أو افحص أي صورة</p>
+        </div>
+      </div>
+
+      <!-- Tool Panel -->
+      <div class="tool-panel" id="toolPanel">
+        <div class="panel-title">
+          <h4 id="panelTitle">—</h4>
+          <button class="close-x" id="closePanel">✕</button>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">الأسعار</p>
+        <h2 class="section-title">اختار خطتك</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <p class="plan-name">مجاني</p>
+          <p class="plan-price">$0</p>
+          <p class="plan-period">للأبد</p>
+          <ul class="plan-list">
+            <li><span class="check">✓</span> 3 محاولات لكل أداة</li>
+            <li><span class="check">✓</span> الكتابة، التلخيص، الترجمة</li>
+            <li><span class="check">✓</span> بلا تسجيل بطاقة</li>
+          </ul>
+          <a href="#tools" class="btn btn-ghost" style="width:100%;">بدّل الآن</a>
+        </div>
+        <div class="price-card pro">
+          <span class="star-badge">⭐ الأفضل</span>
+          <p class="plan-name">نبراس Pro</p>
+          <p class="plan-price">$4.99</p>
+          <p class="plan-period">في الشهر</p>
+          <ul class="plan-list">
+            <li><span class="check">✓</span> استعمال غير محدود</li>
+            <li><span class="check">✓</span> أداة تحليل الصور</li>
+            <li><span class="check">✓</span> أولوية في الإجابة</li>
+          </ul>
+          <button class="btn btn-gold" style="width:100%;" id="upgradeBtn">ترقية إلى Pro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="brand-mark">نبراس</p>
+      <p>أدوات ذكاء اصطناعي بسيطة، لكل من يحتاجها.</p>
+      <p>© 2026 — هذه نسخة تجريبية</p>
+    </div>
+  </footer>
+
+  <div class="demo-toggle" id="demoToggle">
+    <span class="dot"></span>
+    <span id="demoLabel">وضع تجريبي: مجاني</span>
+  </div>
+
+<script>
+(function(){
+  // ---- in-memory state (no localStorage per platform rules) ----
+  const state = {
+    isPro: false,
+    quota: { write: 3, summarize: 3, translate: 3, image: 0 }
+  };
+
+  const TOOLS = {
+    write: {
+      title: 'مساعد الكتابة',
+      pro: false,
+      render: () => `
+        <textarea id="inp_write" placeholder="اكتب أو لصق النص اللي حاب تحسّنه..."></textarea>
+        <button class="btn btn-gold" style="width:100%;" id="run_write">حسّن النص</button>
+        <div class="result-box" id="res_write"></div>
+        <p class="quota-hint" id="quota_write"></p>
+      `,
+      prompt: (text) => `أنت مساعد كتابة محترف. حسّن النص التالي من ناحية الأسلوب والوضوح، بلا تغيير المعنى، واكتب فقط النص المحسّن بلا أي تعليق إضافي:\n\n"""${text}"""`
+    },
+    summarize: {
+      title: 'تلخيص النصوص',
+      pro: false,
+      render: () => `
+        <textarea id="inp_summarize" placeholder="لصق النص الطويل هنا..." style="min-height:130px;"></textarea>
+        <button class="btn btn-gold" style="width:100%;" id="run_summarize">لخّص النص</button>
+        <div class="result-box" id="res_summarize"></div>
+        <p class="quota-hint" id="quota_summarize"></p>
+      `,
+      prompt: (text) => `لخّص النص التالي في 3 إلى 5 نقاط مختصرة وواضحة بالعربية، بلا أي تعليق إضافي:\n\n"""${text}"""`
+    },
+    translate: {
+      title: 'المترجم الذكي',
+      pro: false,
+      render: () => `
+        <textarea id="inp_translate" placeholder="اكتب النص المطلوب ترجمته..."></textarea>
+        <select id="lang_translate">
+          <option value="الإنجليزية">إلى الإنجليزية</option>
+          <option value="الفرنسية">إلى الفرنسية</option>
+          <option value="العربية الفصحى">إلى العربية الفصحى</option>
+          <option value="الإسبانية">إلى الإسبانية</option>
+        </select>
+        <button class="btn btn-gold" style="width:100%;" id="run_translate">ترجم</button>
+        <div class="result-box" id="res_translate"></div>
+        <p class="quota-hint" id="quota_translate"></p>
+      `,
+      prompt: (text, lang) => `ترجم النص التالي ${lang} بدقة، واكتب فقط الترجمة بلا أي تعليق إضافي:\n\n"""${text}"""`
+    },
+    image: {
+      title: 'تحليل الصور',
+      pro: true,
+      render: () => `
+        <div class="file-drop" id="dropZone">اضغط هنا لرفع صورة 📷</div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none;">
+        <button class="btn btn-gold" style="width:100%;" id="run_image" disabled>حلّل الصورة</button>
+        <div class="result-box" id="res_image"></div>
+      `
+    }
+  };
+
+  const grid = document.getElementById('toolsGrid');
+  const panel = document.getElementById('toolPanel');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelBody = document.getElementById('panelBody');
+  let activeTool = null;
+
+  function updateDemoToggle(){
+    const t = document.getElementById('demoToggle');
+    const l = document.getElementById('demoLabel');
+    if(state.isPro){ t.classList.add('pro'); l.textContent = 'وضع تجريبي: Pro ⭐'; }
+    else { t.classList.remove('pro'); l.textContent = 'وضع تجريبي: مجاني'; }
+  }
+  document.getElementById('demoToggle').addEventListener('click', () => {
+    state.isPro = !state.isPro;
+    updateDemoToggle();
+    if(activeTool) openTool(activeTool); // refresh lock state
+  });
+  document.getElementById('upgradeBtn').addEventListener('click', () => {
+    state.isPro = true;
+    updateDemoToggle();
+    alert('هذا تفعيل تجريبي فقط للعرض ✨\nفي موقع حقيقي، هذا الزر يربطك بـ Stripe أو Apple/Google Pay لإتمام الدفع الفعلي.');
+  });
+
+  function setLamp(toolKey, lit){
+    const card = grid.querySelector(`[data-tool="${toolKey}"] .lamp-icon`);
+    if(card){ card.classList.toggle('lit', lit); }
+  }
+
+  function openTool(key){
+    activeTool = key;
+    grid.querySelectorAll('.tool-card').forEach(c => c.classList.toggle('active', c.dataset.tool === key));
+    const tool = TOOLS[key];
+    panelTitle.textContent = tool.title;
+
+    if(tool.pro && !state.isPro){
+      panelBody.innerHTML = `
+        <div class="lock-msg">
+          🔒 هذه الأداة متوفرة فقط في خطة <strong style="color:var(--gold-soft)">نبراس Pro</strong>.<br>
+          ترقّى الآن للوصول إلى تحليل الصور وكل الأدوات بلا حدود.
+          <br><button class="btn btn-gold" id="lockUpgrade">ترقية إلى Pro</button>
+        </div>`;
+      panel.classList.add('open');
+      document.getElementById('lockUpgrade').onclick = () => document.getElementById('upgradeBtn').click();
+      return;
+    }
+
+    panelBody.innerHTML = tool.render();
+    panel.classList.add('open');
+
+    if(key === 'image'){
+      wireImageTool();
+    } else {
+      wireTextTool(key);
+    }
+    panel.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function renderQuota(key){
+    const q = document.getElementById('quota_' + key);
+    if(!q) return;
+    if(state.isPro){ q.textContent = '✓ استعمال غير محدود (Pro)'; return; }
+    q.textContent = `باقي لك ${state.quota[key]} من 3 محاولات مجانية`;
+  }
+
+  async function callClaude(messages){
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: messages
+      })
+    });
+    const data = await response.json();
+    const text = (data.content || []).map(b => b.text || '').join('\n').trim();
+    return text || 'تعذّر الحصول على نتيجة، حاول مرة أخرى.';
+  }
+
+  function wireTextTool(key){
+    renderQuota(key);
+    const runBtn = document.getElementById('run_' + key);
+    runBtn.addEventListener('click', async () => {
+      const inputEl = document.getElementById('inp_' + key);
+      const text = inputEl.value.trim();
+      if(!text){ inputEl.focus(); return; }
+      if(!state.isPro && state.quota[key] <= 0){
+        alert('استهلكت محاولاتك المجانية لهذه الأداة. ترقّى إلى Pro للاستمرار.');
+        return;
+      }
+      const resBox = document.getElementById('res_' + key);
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+      setLamp(key, true);
+      resBox.classList.remove('show');
+
+      try{
+        let promptText;
+        if(key === 'translate'){
+          const lang = document.getElementById('lang_translate').value;
+          promptText = TOOLS.translate.prompt(text, lang);
+        } else {
+          promptText = TOOLS[key].prompt(text);
+        }
+        const result = await callClaude([{ role: 'user', content: promptText }]);
+        resBox.textContent = result;
+        resBox.classList.add('show');
+        if(!state.isPro){ state.quota[key]--; renderQuota(key); }
+      }catch(e){
+        resBox.textContent = 'حدث خطأ، حاول مرة أخرى من فضلك.';
+        resBox.classList.add('show');
+      }finally{
+        runBtn.disabled = false;
+        const labels = {write:'حسّن النص', summarize:'لخّص النص', translate:'ترجم'};
+        runBtn.textContent = labels[key];
+        setLamp(key, false);
+      }
+    });
+  }
+
+  function wireImageTool(){
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const runBtn = document.getElementById('run_image');
+    const resBox = document.getElementById('res_image');
+    let base64Data = null, mediaType = null;
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if(!file) return;
+      mediaType = file.type;
+      const reader = new FileReader();
+      reader.onload = () => {
+        base64Data = reader.result.split(',')[1];
+        dropZone.textContent = '✓ ' + file.name;
+        dropZone.classList.add('has-image');
+        runBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    runBtn.addEventListener('click', async () => {
+      if(!base64Data) return;
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+      setLamp('image', true);
+      resBox.classList.remove('show');
+      try{
+        const result = await callClaude([{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64Data } },
+            { type: 'text', text: 'صف هذه الصورة بالتفصيل بالعربية، واذكر أي عناصر أو نص مهم تشوفه فيها.' }
+          ]
+        }]);
+        resBox.textContent = result;
+        resBox.classList.add('show');
+      }catch(e){
+        resBox.textContent = 'حدث خطأ، حاول مرة أخرى من فضلك.';
+        resBox.classList.add('show');
+      }finally{
+        runBtn.disabled = false;
+        runBtn.textContent = 'حلّل الصورة';
+        setLamp('image', false);
+      }
+    });
+  }
+
+  grid.querySelectorAll('.tool-card').forEach(card => {
+    card.addEventListener('click', () => openTool(card.dataset.tool));
+  });
+  document.getElementById('closePanel').addEventListener('click', () => {
+    panel.classList.remove('open');
+    grid.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+    activeTool = null;
+  });
+})();
+</script>
+</body>
+</html>
